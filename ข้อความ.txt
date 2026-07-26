@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMILE SHOP - ร้านค้าออนไลน์</title>
+    <!-- Google Fonts: Prompt -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- CORE VARIABLES --- */
+        :root {
+            --bg-color: #0b0c10;
+            --card-bg: #151821;
+            --accent-orange: #ff6b00;
+            --accent-yellow: #ffb700;
+            --gradient-main: linear-gradient(135deg, #ff6b00 0%, #ffb700 100%);
+            --text-main: #ffffff;
+            --text-sub: #a0a5b5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 8%;
+            background: rgba(21, 24, 33, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 107, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-yellow);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-register {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--accent-orange);
+            font-weight: 600;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-register:hover {
+            background: rgba(255, 107, 0, 0.1);
+            color: var(--accent-yellow);
+        }
+
+        .btn-login {
+            background: var(--gradient-main);
+            color: #000;
+            font-weight: 600;
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 107, 0, 0.4);
+        }
+
+        /* --- PAGE SWITCHING LOGIC --- */
+        .page {
+            display: none;
+            flex: 1;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- HOME PAGE STYLES --- */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: radial-gradient(circle at center, rgba(255, 107, 0, 0.15) 0%, transparent 70%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-sub);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 80px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            border-left: 4px solid var(--accent-orange);
+            padding-left: 12px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 183, 0, 0.4);
+            box-shadow: 0 10px 25px rgba(255, 107, 0, 0.15);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 180px;
+            background: #252936;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-sub);
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card-price {
+            font-size: 1.3rem;
+            color: var(--accent-yellow);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .btn-buy {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            border: 2px solid var(--accent-orange);
+            color: var(--text-main);
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .card:hover .btn-buy {
+            background: var(--gradient-main);
+            color: #000;
+            border-color: transparent;
+        }
+
+        /* --- REGISTER PAGE STYLES --- */
+        .register-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+        }
+
+        .register-box {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 107, 0, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        .register-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .register-header h2 {
+            font-size: 2rem;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--text-sub);
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background: #0b0c10;
+            border: 1px solid #2a2e3d;
+            border-radius: 8px;
+            color: #fff;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--accent-orange);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--gradient-main);
+            border: none;
+            border-radius: 8px;
+            color: #000;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 107, 0, 0.4);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-sub);
+            text-decoration: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .back-link:hover {
+            color: var(--accent-yellow);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-sub);
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo" onclick="switchPage('homePage')">SMILE SHOP</div>
+        <ul class="nav-links">
+            <li><a href="#" onclick="switchPage('homePage')">หน้าแรก</a></li>
+            <li><a href="#" onclick="switchPage('homePage')">สินค้าทั้งหมด</a></li>
+            <li><a href="#">เติมเงิน</a></li>
+            <li><a href="#">ติดต่อเรา</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <button class="btn-register" onclick="switchPage('registerPage')">สมัครสมาชิก</button>
+            <button class="btn-login" onclick="alert('ระบบเข้าสู่ระบบกำลังพัฒนา')">เข้าสู่ระบบ</button>
+        </div>
+    </nav>
+
+    <!-- PAGE 1: HOME PAGE (หน้าแรก) -->
+    <div id="homePage" class="page active">
+        <section class="hero">
+            <h1>ยินดีต้อนรับสู่ <span>SMILE SHOP</span></h1>
+            <p>บริการเติมเกม สินค้าดิจิทัล พรีเมียม ปลอดภัย 100% พร้อมระบบทำรายการอัตโนมัติ 24 ชั่วโมง</p>
+        </section>
+
+        <main class="container">
+            <h2 class="section-title">สินค้ายอดนิยม</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-img">รูปภาพสินค้า 1</div>
+                    <div class="card-title">บัตรเติมเงิน 300 บาท</div>
+                    <div class="card-price">฿ 285.00</div>
+                    <button class="btn-buy">สั่งซื้อเลย</button>
+                </div>
+                <div class="card">
+                    <div class="card-img">รูปภาพสินค้า 2</div>
+                    <div class="card-title">แพ็กเกจพรีเมียม VIP</div>
+                    <div class="card-price">฿ 150.00</div>
+                    <button class="btn-buy">สั่งซื้อเลย</button>
+                </div>
+                <div class="card">
+                    <div class="card-img">รูปภาพสินค้า 3</div>
+                    <div class="card-title">ไอดีพร้อมเล่น Tier 1</div>
+                    <div class="card-price">฿ 990.00</div>
+                    <button class="btn-buy">สั่งซื้อเลย</button>
+                </div>
+                <div class="card">
+                    <div class="card-img">รูปภาพสินค้า 4</div>
+                    <div class="card-title">เติมโค้ดสุ่มรางวัล</div>
+                    <div class="card-price">฿ 50.00</div>
+                    <button class="btn-buy">สั่งซื้อเลย</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- PAGE 2: REGISTER PAGE (หน้าสมัครสมาชิก) -->
+    <div id="registerPage" class="page">
+        <div class="register-wrapper">
+            <div class="register-box">
+                <div class="register-header">
+                    <h2>สมัครสมาชิก</h2>
+                    <p style="color: var(--text-sub); font-size: 0.85rem; margin-top: 5px;">กรอกข้อมูลด้านล่างเพื่อสร้างบัญชี SMILE SHOP</p>
+                </div>
+                
+                <form id="registerForm" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="reg-username">ชื่อผู้ใช้ (Username)</label>
+                        <input type="text" id="reg-username" placeholder="ตั้งชื่อผู้ใช้ของคุณ" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">อีเมล (Email)</label>
+                        <input type="email" id="reg-email" placeholder="example@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-pass">รหัสผ่าน (Password)</label>
+                        <input type="password" id="reg-pass" placeholder="อย่างน้อย 6 ตัวอักษร" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-confirm">ยืนยันรหัสผ่าน</label>
+                        <input type="password" id="reg-confirm" placeholder="ใส่รหัสผ่านอีกครั้ง" required>
+                    </div>
+                    <button type="submit" class="btn-submit">ยืนยันการสมัครสมาชิก</button>
+                </form>
+
+                <a class="back-link" onclick="switchPage('homePage')">← ย้อนกลับไปหน้าแรก</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 SMILE SHOP. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT CONTROL -->
+    <script>
+        // ฟังก์ชันสลับหน้า
+        function switchPage(pageId) {
+            // ซ่อนทุกหน้าก่อน
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            // แสดงหน้าที่เลือก
+            document.getElementById(pageId).classList.add('active');
+            // เลื่อนหน้าจอขึ้นบนสุด
+            window.scrollTo(0, 0);
+        }
+
+        // ฟังก์ชันเมื่อกดปุ่มสมัครสมาชิก
+        function handleRegister(e) {
+            e.preventDefault(); // ป้องกันหน้าเว็บรีเฟรช
+            
+            const pass = document.getElementById('reg-pass').value;
+            const confirm = document.getElementById('reg-confirm').value;
+
+            // ตรวจสอบว่ารหัสผ่านตรงกันไหม
+            if (pass !== confirm) {
+                alert('รหัสผ่านและยืนยันรหัสผ่านไม่ตรงกัน กรุณาตรวจสอบอีกครั้ง!');
+                return;
+            }
+
+            // แสดงแจ้งเตือนสำเร็จ
+            alert('🎉 สมัครสมาชิกสำเร็จเรียบร้อยแล้ว!');
+            
+            // ล้างข้อมูลในฟอร์ม
+            document.getElementById('registerForm').reset();
+            
+            // เด้งกลับไปหน้าแรก
+            switchPage('homePage');
+        }
+    </script>
+</body>
+</html>
